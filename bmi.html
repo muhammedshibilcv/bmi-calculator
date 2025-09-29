@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>BMI CHECKER</h2>
+    <input id="height" placeholder="Enter Your Height">
+    <input id="weight" placeholder="Enter Your Weight">
+    <button type="button" onclick="check()">Enter</button>
+    <h2 id="bmitag"></h2>
+    <h3 id="conditiontag"></h3>
+
+    <script>
+        function check() {
+            let hei = parseInt(document.getElementById("height").value)
+            let wei = parseInt(document.getElementById("weight").value)
+            Height = hei/100;
+            let bmi = wei/(Height*Height);
+            document.getElementById("bmitag").textContent = bmi.toFixed(2);
+
+            if (bmi < 8.5) {
+                let condition = "Underweight";
+            }
+            else if (bmi < 25) {
+                condition = "Normal";
+            }
+            else if (bmi < 30) {
+                condition = "Overweight";
+            }
+            else {
+                condition = "Obesity";
+            }
+
+            console.log(condition)
+            document.getElementById("conditiontag").innerHTML = condition;
+        }
+
+    </script>
+</body>
+</html>
